@@ -31,14 +31,15 @@ export default function Login() {
   };
 
   return (
-    <div className="container mt-5" style={{ maxWidth: 420 }}>
-      <div className="card shadow-sm p-4">
-        <h3 className="mb-4 text-center">Login</h3>
+    <div className="auth-shell">
+      <div className="auth-card">
+        <h3 className="auth-title">Welcome back</h3>
+        <p className="auth-subtitle">Sign in to manage lost and found updates</p>
         {error && <div className="alert alert-danger">{error}</div>}
 
         <form onSubmit={handleSubmit}>
           <input
-            className="form-control mb-3"
+            className="form-control field-input mb-3"
             name="email"
             type="email"
             placeholder="Email"
@@ -47,7 +48,7 @@ export default function Login() {
             required
           />
           <input
-            className="form-control mb-3"
+            className="form-control field-input mb-3"
             name="password"
             type="password"
             placeholder="Password"
@@ -55,13 +56,13 @@ export default function Login() {
             onChange={handleChange}
             required
           />
-          <button className="btn btn-success w-100" type="submit" disabled={loading}>
+          <button className="btn btn-ink w-100" type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
         <p className="mt-3 text-center mb-0">
-          No account? <Link to="/register">Register</Link>
+          No account? <Link className="auth-link" to="/register">Register</Link>
         </p>
       </div>
     </div>

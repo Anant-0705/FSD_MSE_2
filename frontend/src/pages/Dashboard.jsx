@@ -27,6 +27,10 @@ export default function Dashboard() {
     [token]
   );
 
+  const totalItems = items.length;
+  const lostItems = items.filter((item) => item.type === "Lost").length;
+  const foundItems = items.filter((item) => item.type === "Found").length;
+
   const fetchItems = async () => {
     try {
       const res = await axios.get(API);
@@ -126,21 +130,39 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="container mt-4 mb-5">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h3 className="mb-0">Lost and Found Dashboard</h3>
-        <button className="btn btn-danger" onClick={handleLogout}>
+    <div className="dashboard-shell">
+      <div className="panel-card dash-header">
+        <div>
+          <h3 className="dash-title">Lost and Found Dashboard</h3>
+          <p className="dash-subtitle">Track reports, update records, and close item cases faster</p>
+        </div>
+        <button className="btn btn-ink" onClick={handleLogout}>
           Logout
         </button>
       </div>
 
-      <div className="card p-4 mb-4 shadow-sm">
-        <h5>{editId ? "Edit Item" : "Report Item"}</h5>
+      <div className="stats-grid">
+        <div className="stat-box">
+          <p className="stat-label">Total Reports</p>
+          <p className="stat-value">{totalItems}</p>
+        </div>
+        <div className="stat-box">
+          <p className="stat-label">Lost Items</p>
+          <p className="stat-value lost">{lostItems}</p>
+        </div>
+        <div className="stat-box">
+          <p className="stat-label">Found Items</p>
+          <p className="stat-value found">{foundItems}</p>
+        </div>
+      </div>
+
+      <div className="panel-card p-4 mb-4">
+        <h5 className="section-title">{editId ? "Edit Item" : "Report Item"}</h5>
 
         <form onSubmit={handleSubmit} className="row g-2">
           <div className="col-md-4">
             <input
-              className="form-control"
+              className="form-control field-input"
               name="itemName"
               placeholder="Item Name"
               value={form.itemName}
@@ -151,7 +173,7 @@ export default function Dashboard() {
 
           <div className="col-md-4">
             <input
-              className="form-control"
+              className="form-control field-input"
               name="location"
               placeholder="Location"
               value={form.location}
@@ -162,7 +184,7 @@ export default function Dashboard() {
 
           <div className="col-md-4">
             <select
-              className="form-select"
+              className="form-select field-input"
               name="type"
               value={form.type}
               onChange={handleChange}
@@ -174,7 +196,7 @@ export default function Dashboard() {
 
           <div className="col-md-6">
             <input
-              className="form-control"
+              className="form-control field-input"
               name="description"
               placeholder="Description"
               value={form.description}
@@ -185,7 +207,7 @@ export default function Dashboard() {
 
           <div className="col-md-3">
             <input
-              className="form-control"
+              className="form-control field-input"
               name="date"
               type="date"
               value={form.date}
@@ -196,7 +218,7 @@ export default function Dashboard() {
 
           <div className="col-md-3">
             <input
-              className="form-control"
+              className="form-control field-input"
               name="contactInfo"
               placeholder="Contact Info"
               value={form.contactInfo}
@@ -206,12 +228,12 @@ export default function Dashboard() {
           </div>
 
           <div className="col-12">
-            <button className="btn btn-primary me-2" type="submit" disabled={saving}>
+            <button className="btn btn-ink me-2" type="submit" disabled={saving}>
               {saving ? "Saving..." : editId ? "Update Item" : "Add Item"}
             </button>
 
             {editId && (
-              <button className="btn btn-secondary" type="button" onClick={handleCancelEdit}>
+              <button className="btn btn-outline-secondary" type="button" onClick={handleCancelEdit}>
                 Cancel
               </button>
             )}
@@ -219,14 +241,15 @@ export default function Dashboard() {
         </form>
       </div>
 
-      <div className="input-group mb-4">
+      <div className="panel-card p-3 mb-4">
+        <div className="input-group">
         <input
-          className="form-control"
+          className="form-control field-input"
           placeholder="Search by item name..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button className="btn btn-outline-secondary" onClick={handleSearch}>
+        <button className="btn btn-ink" onClick={handleSearch}>
           Search
         </button>
         <button
@@ -239,10 +262,12 @@ export default function Dashboard() {
           Clear
         </button>
       </div>
+      </div>
 
-      <div className="table-responsive">
-        <table className="table table-bordered table-hover align-middle">
-          <thead className="table-dark">
+      <div className="panel-card p-3">
+        <div className="table-responsive">
+        <table className="table table-bordered table-hover align-middle items-table">
+          <thead>
             <tr>
               <th>Item</th>
               <th>Type</th>
@@ -265,10 +290,10 @@ export default function Dashboard() {
                   <td>
                     {item.itemName}
                     <br />
-                    <small>{item.description}</small>
+                    <small className="item-desc">{item.description}</small>
                   </td>
                   <td>
-                    <span className={`badge ${item.type === "Lost" ? "bg-danger" : "bg-success"}`}>
+                    <span className={`badge ${item.type === "Lost" ? "badge-lost" : "badge-found"}`}>
                       {item.type}
                     </span>
                   </td>
@@ -277,13 +302,13 @@ export default function Dashboard() {
                   <td>{item.contactInfo}</td>
                   <td>
                     <button
-                      className="btn btn-sm btn-warning me-2"
+                      className="btn btn-sm btn-outline-dark me-2"
                       onClick={() => handleEdit(item)}
                     >
                       Edit
                     </button>
                     <button
-                      className="btn btn-sm btn-danger"
+                      className="btn btn-sm btn-outline-danger"
                       onClick={() => handleDelete(item._id)}
                     >
                       Delete
@@ -295,6 +320,7 @@ export default function Dashboard() {
           </tbody>
         </table>
       </div>
+        </div>
     </div>
   );
 }

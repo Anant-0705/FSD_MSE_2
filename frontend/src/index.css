@@ -1,6 +1,226 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg-main: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --ink: #101828;
+  --ink-soft: #475467;
+  --line: #d0d7e2;
+  --brand: #111927;
+  --brand-2: #202939;
+  --accent: #0f9d86;
+  --danger: #d92d20;
+  --success: #15803d;
+  --warning: #b45309;
+  --shadow-lg: 0 30px 60px -40px rgba(16, 24, 40, 0.35);
+  --shadow-md: 0 16px 35px -28px rgba(16, 24, 40, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-width: 320px;
-  background: #f5f6f8;
-  color: #1f2937;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, #d7dee9 0%, transparent 35%),
+    radial-gradient(circle at 90% 85%, #dbe7de 0%, transparent 30%),
+    var(--bg-main);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.2px;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 14px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(170deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: var(--shadow-lg);
+  padding: 26px;
+}
+
+.auth-title {
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 1.9rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.auth-link {
+  color: var(--brand-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.field-input {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 11px 13px;
+  font-size: 0.95rem;
+}
+
+.field-input:focus {
+  border-color: #8ea1b8;
+  box-shadow: 0 0 0 0.2rem rgba(142, 161, 184, 0.25);
+}
+
+.btn-ink {
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+.btn-ink:hover,
+.btn-ink:focus {
+  background: linear-gradient(145deg, #0b1220, #1a2332);
+  color: #fff;
+}
+
+.dashboard-shell {
+  max-width: 1180px;
+  margin: 20px auto 40px;
+  padding: 0 12px;
+}
+
+.panel-card {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.dash-header {
+  padding: 20px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(140deg, #ffffff 0%, #f4f7fb 100%);
+}
+
+.dash-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.dash-subtitle {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  padding: 14px;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.stat-value {
+  margin: 4px 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.stat-value.lost {
+  color: var(--danger);
+}
+
+.stat-value.found {
+  color: var(--success);
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.items-table {
+  margin: 0;
+}
+
+.items-table thead th {
+  background: #1f2937;
+  color: #ffffff;
+  border-color: #1f2937;
+  white-space: nowrap;
+}
+
+.items-table td,
+.items-table th {
+  vertical-align: middle;
+}
+
+.item-desc {
+  color: var(--ink-soft);
+}
+
+.badge-lost {
+  background: #fee4e2;
+  color: #b42318;
+  border: 1px solid #fecdca;
+}
+
+.badge-found {
+  background: #dcfae6;
+  color: #067647;
+  border: 1px solid #abefc6;
+}
+
+@media (max-width: 992px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
